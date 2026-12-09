@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>Movimientos: <b id="moves">0</b></div>
+    <div>Tiempo: <b id="time">00:00</b></div>
+    <button id="restart">Reiniciar</button>
+  </header>
+
+  <div id="levels">
+    <button data-level="minor">Minor arcana</button>
+    <button data-level="major">Major arcana</button>
+    <button data-level="full">Full deck</button>
+  </div>
+
+  <div id="board"></div>
+  <div id="end"></div>
+</main>
+</body>
+<script src="script.js"></script>
+</html>
