@@ -1,0 +1,20 @@
+div{
+	border: 6px solid forestgreen;
+	border-radius: 2px;
+	width:70%;
+	margin: 5em auto;
+	padding: 15px;
+	background: #DEEDFF;
+}
+h2{
+	font-family: 'Verdana', sans-serif;
+	color: darkolivegreen;
+	text-align: center;
+}
+p {
+	font-family: 'Roboto', sans-serif;
+	font-size: 1.0625rem; /* ~17px */
+	line-height: 1.6;
+	color: #1c1917;       /* Blanco suave / Gris claro */
+	/*margin-bottom: 2.25rem;*/
+	}
