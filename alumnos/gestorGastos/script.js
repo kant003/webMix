@@ -66,6 +66,10 @@ function mostrarGastos() {
       : gastos.filter((gasto) => gasto.categoria === categoriaSeleccionada);
 
   contadorTexto.textContent = gastosFiltrados.length;
+
+  const subtotal = gastosFiltrados.reduce((suma, gasto) => suma + gasto.importe, 0);
+  document.getElementById("subtotal").textContent = subtotal.toFixed(2) + " €";
+
   mensajeVacio.style.display = gastosFiltrados.length === 0 ? "block" : "none";
 
   gastosFiltrados.forEach((gasto) => {
