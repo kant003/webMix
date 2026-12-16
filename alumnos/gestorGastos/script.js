@@ -26,6 +26,7 @@ formulario.addEventListener("submit", function (e) {
     concepto,
     importe,
     categoria,
+    fecha: new Date().toLocaleDateString("es-ES"),
   });
 
   guardar();
@@ -71,7 +72,10 @@ function mostrarGastos() {
     const li = document.createElement("li");
     li.innerHTML = `
       <div class="info">
-        <strong>${gasto.concepto}</strong>
+        <div>
+          <strong>${gasto.concepto}</strong>
+          <small style="display:block; color:#64748b; font-size:0.75rem;">${gasto.fecha || ""}</small>
+        </div>
         <span class="etiqueta cat-${gasto.categoria}">${gasto.categoria}</span>
       </div>
       <div class="acciones">
