@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de edad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Calculadora de edad</h1>
+        <p class="descripcion">Introduce una fecha de nacimiento para calcular tu edad.</p>
+
+        <form id="formulario-edad">
+            <label for="fecha-nacimiento">Fecha de nacimiento</label>
+            <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
+            <button type="submit" id="calcular">Calcular edad</button>
+        </form>
+
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+        <section class="resultado" aria-label="Resultado">
+            <div class="tarjeta-edad">
+                <span>Años</span>
+                <strong id="anios">-</strong>
+            </div>
+            <div class="tarjeta-edad">
+                <span>Meses</span>
+                <strong id="meses">-</strong>
+            </div>
+            <div class="tarjeta-edad">
+                <span>Días</span>
+                <strong id="dias">-</strong>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
