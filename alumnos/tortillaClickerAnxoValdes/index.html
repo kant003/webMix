@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tortilla Española Clicker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-level="1">
+  <!-- ===== Barra superior ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true"></span>
+      <h1>Tortilla <span>Clicker</span></h1>
+    </div>
+
+    <div class="toolbar">
+      <span id="autosave-status" class="save-status" title="Último autoguardado">💾 —</span>
+      <button id="btn-sound" class="icon-btn" type="button" title="Sonido" aria-label="Sonido" aria-pressed="true">🔊</button>
+      <button id="btn-save" class="icon-btn" type="button" title="Guardar" aria-label="Guardar">💾</button>
+      <details id="menu" class="menu">
+        <summary class="icon-btn" title="Más opciones" aria-label="Más opciones">⋯</summary>
+        <div class="menu-pop">
+          <button id="btn-export" type="button">📤 Exportar</button>
+          <button id="btn-import" type="button">📥 Importar</button>
+          <button id="btn-reset" class="danger" type="button">🗑️ Reiniciar</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== Zona central: contador + tortilla + evolución ===== -->
+    <section class="stage card" aria-label="Cocina">
+      <div class="counter">
+        <div id="tortilla-count" class="count">0</div>
+        <div class="count-label">tortillas</div>
+      </div>
+
+      <div class="chips">
+        <span class="chip" title="Tortillas por segundo">⚡ <b id="tps-display">0</b><small>/s</small></span>
+        <span class="chip" title="Tortillas por clic">👆 <b id="tpc-display">1</b><small>/clic</small></span>
+        <span class="chip chip-mult" title="Multiplicador total de producción">📈 <b id="multiplier-badge">×1</b></span>
+      </div>
+
+      <div id="frenzy-banner" class="frenzy" role="status" hidden>
+        <span>🔥 Frenesí ×5 · <b id="frenzy-timer">10,0</b>s</span>
+        <div class="frenzy-track"><div id="frenzy-bar-fill" class="frenzy-fill"></div></div>
+      </div>
+
+      <div id="tortilla-arena" class="arena">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+
+        <button id="tortilla-btn" class="tortilla-btn" type="button" aria-label="Cocinar tortilla">
+          <span class="tortilla-art">
+            <img id="tortilla-img" class="tortilla-img" src="TortillaEspa%C3%B1ola.png" alt=""
+              width="920" height="875" draggable="false" decoding="async" />
+            <!-- ingredientes de cada receta (se crean en script.js) -->
+            <span id="toppings" class="toppings" aria-hidden="true"></span>
+          </span>
+        </button>
+
+        <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+        <div id="levelup-pop" class="levelup" role="status" hidden></div>
+      </div>
+
+      <!-- Evolución de la receta -->
+      <div class="evo">
+        <div class="evo-head">
+          <span id="evo-badge" class="evo-badge">🥔 Clásica</span>
+          <span id="evo-mult-tag" class="evo-mult" title="Multiplicador de receta">×1</span>
+          <ol id="evo-steps" class="evo-steps" aria-label="Recetas"></ol>
+        </div>
+        <div class="evo-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="evo-progress-fill" class="evo-fill"></div>
+          <span id="evo-progress-text" class="evo-bar-text">0 / 500</span>
+        </div>
+      </div>
+
+      <footer class="stage-foot">
+        <span title="Tortillas totales (histórico)"><span class="coin"></span><b id="total-earned-display">0</b> en total</span>
+        <span title="Clics totales">👆 <b id="total-clicks-display">0</b> clics</span>
+      </footer>
+    </section>
+
+    <!-- ===== Panel lateral: tienda y logros ===== -->
+    <aside class="panel card" aria-label="Tienda">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="prod">
+          ⚡ Producción <span id="prod-badge" class="tab-badge" hidden>0</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="upgrades">
+          ✨ Mejoras <span id="upgrades-badge" class="tab-badge" hidden>0</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="achievements" title="Logros">
+          🏆 <span id="achievements-badge" class="tab-count">0/10</span>
+        </button>
+      </nav>
+
+      <div id="tab-prod" class="tab-panel active" role="tabpanel">
+        <div id="buildings-list" class="list"></div>
+      </div>
+
+      <div id="tab-upgrades" class="tab-panel" role="tabpanel">
+        <div id="upgrades-list" class="list"></div>
+        <div id="owned-upgrades" class="owned" hidden></div>
+      </div>
+
+      <div id="tab-achievements" class="tab-panel" role="tabpanel">
+        <div id="achievements-list" class="ach-grid"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Eventos aleatorios, avisos y modal -->
+  <div id="golden-event-layer" class="golden-layer"></div>
+  <div id="toast-container" class="toasts" aria-live="polite"></div>
+
+  <div id="io-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Exportar</h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <p id="modal-desc" class="modal-desc"></p>
+      <textarea id="modal-textarea" rows="5" spellcheck="false" placeholder="Pega aquí tu código…"></textarea>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" class="btn ghost" type="button">Cerrar</button>
+        <button id="modal-action-btn" class="btn primary" type="button">Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
