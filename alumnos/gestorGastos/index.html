@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Gastos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="contenedor">
+    <header class="cabecera">
+      <div>
+        <h1>Control de Gastos</h1>
+        <p>Gestiona tus gastos diarios</p>
+      </div>
+      <div class="caja-total">
+        <span>Total gastado</span>
+        <strong id="total">0.00 €</strong>
+      </div>
+    </header>
+
+    <form id="formulario" class="tarjeta">
+      <div class="fila-campos">
+        <input type="text" id="concepto" placeholder="Concepto (ej. Supermercado)" required>
+        <input type="number" id="importe" placeholder="Importe (€)" step="0.01" min="0.01" required>
+        <select id="categoria">
+          <option value="Alimentación">Alimentación</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Hogar">Hogar</option>
+          <option value="Ocio">Ocio</option>
+          <option value="Otros">Otros</option>
+        </select>
+      </div>
+      <button type="submit">+ Añadir gasto</button>
+    </form>
+
+    <section class="tarjeta">
+      <div class="cabecera-lista">
+        <h2>Historial (<span id="contador">0</span>)</h2>
+        <div class="controles">
+          <select id="filtro-categoria">
+            <option value="Todas">Todas</option>
+            <option value="Alimentación">Alimentación</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Hogar">Hogar</option>
+            <option value="Ocio">Ocio</option>
+            <option value="Otros">Otros</option>
+          </select>
+          <button type="button" id="btn-vaciar" class="btn-secundario">Vaciar</button>
+        </div>
+      </div>
+
+      <p id="mensaje-vacio" class="vacio">No hay gastos registrados.</p>
+      <ul id="lista-gastos"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
