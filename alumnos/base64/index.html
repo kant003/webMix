@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codificador y decodificador Base64</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Codificador y decodificador Base64</h1>
+      <p>Convierte texto a Base64 o recupera el texto original.</p>
+    </header>
+
+    <section class="tool">
+      <div class="tabs" role="tablist" aria-label="Tipo de conversión">
+        <button class="tab active" id="encodeTab" type="button" role="tab" aria-selected="true">Codificar</button>
+        <button class="tab" id="decodeTab" type="button" role="tab" aria-selected="false">Decodificar</button>
+      </div>
+
+      <label for="inputText" id="inputLabel">Texto que quieres codificar</label>
+      <textarea id="inputText" placeholder="Escribe o pega aquí el texto..." spellcheck="false"></textarea>
+
+      <div class="actions">
+        <button class="primary" id="convertBtn" type="button">Codificar</button>
+        <button class="secondary" id="clearBtn" type="button">Limpiar</button>
+      </div>
+
+      <div class="result-heading">
+        <label for="outputText">Resultado</label>
+        <button class="copy-btn" id="copyBtn" type="button" disabled>Copiar</button>
+      </div>
+      <textarea id="outputText" placeholder="Aquí aparecerá el resultado..." readonly spellcheck="false"></textarea>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <footer>La conversión se realiza en tu navegador. No se envían los textos a ningún servidor.</footer>
+  </main>
+</body>
+</html>
