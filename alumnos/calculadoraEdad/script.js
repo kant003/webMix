@@ -21,6 +21,27 @@ function calcularEdad(fechaNacimiento, fechaActual = new Date()) {
     return { años, meses, días };
 }
 
+if (typeof document !== 'undefined') {
+    const formulario = document.getElementById('formulario-edad');
+    const inputFecha = document.getElementById('fecha-nacimiento');
+    const mensaje = document.getElementById('mensaje');
+    const spanAnios = document.getElementById('anios');
+    const spanMeses = document.getElementById('meses');
+    const spanDias = document.getElementById('dias');
+
+    formulario.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+
+        const edad = calcularEdad(inputFecha.value);
+
+        spanAnios.textContent = edad.años;
+        spanMeses.textContent = edad.meses;
+        spanDias.textContent = edad.días;
+        mensaje.textContent = 'Edad calculada correctamente.';
+        mensaje.classList.remove('error');
+    });
+}
+
 if (typeof module !== 'undefined') {
     module.exports = { calcularEdad };
 }
